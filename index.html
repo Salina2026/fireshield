@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireShield — Forest Fire Prevention & IoT Ecosystem</title>
+    <style>
+        /* Modern Reset & CSS Variables */
+        :root {
+            --bg-dark: #0b110e;
+            --bg-card: #121d17;
+            --bg-card-hover: #192b21;
+            --primary: #1e6b38;
+            --primary-light: #2da156;
+            --accent-orange: #f77f00;
+            --accent-red: #d62828;
+            --accent-gold: #fcbf49;
+            --accent-cyan: #20b2aa;
+            --text-light: #f4f7f5;
+            --text-muted: #94a99d;
+            --border-color: rgba(45, 161, 86, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(30, 107, 56, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(247, 127, 0, 0.12) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(11, 17, 14, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand span {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-light);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(30, 107, 56, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 107, 56, 0.5);
+            background: linear-gradient(135deg, var(--primary-light), #38c16c);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Showcase Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 60%, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: rgba(30, 107, 56, 0.15);
+            border: 1px solid rgba(45, 161, 86, 0.3);
+            color: var(--primary-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.orange {
+            background: rgba(247, 127, 0, 0.15);
+            border-color: rgba(247, 127, 0, 0.3);
+            color: var(--accent-orange);
+        }
+
+        /* Logo Interactive Container */
+        .logo-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #15251d 0%, var(--bg-card) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: var(--transition);
+        }
+
+        .logo-showcase:hover {
+            box-shadow: 0 20px 45px rgba(30, 107, 56, 0.25);
+        }
+
+        /* Interactive SVG Logo Mark */
+        .logo-svg-wrapper {
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-svg-wrapper .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-svg-wrapper .logo-svg {
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Logo Animation Effects */
+        .signal-wave {
+            animation: pulse-wave 2.5s infinite ease-in-out;
+            transform-origin: 150px 105px;
+        }
+        .signal-wave-1 { animation-delay: 0s; }
+        .signal-wave-2 { animation-delay: 0.5s; }
+        .signal-wave-3 { animation-delay: 1s; }
+
+        @keyframes pulse-wave {
+            0%, 100% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .flame-path {
+            animation: flicker 1.8s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
+        .flame-left { animation-delay: 0.2s; }
+        .flame-right { animation-delay: 0.4s; }
+
+        @keyframes flicker {
+            0% { transform: scaleY(0.95) skewX(-1deg); filter: brightness(0.95); }
+            100% { transform: scaleY(1.05) skewX(1deg); filter: brightness(1.15); }
+        }
+
+        /* Interactive Controls */
+        .controls-panel {
+            width: 100%;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .ctrl-btn:hover, .ctrl-btn.active {
+            background: var(--primary);
+            border-color: var(--primary-light);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: var(--primary-light);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Live Dashboard Widget */
+        .dashboard-widget {
+            background: #0e1a14;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 5rem;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dash-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 0.25rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: #090e0b;
+            margin-top: 6rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-badges {
+                justify-content: center;
+            }
+            .logo-showcase {
+                padding: 2rem;
+            }
+            .logo-svg-wrapper {
+                width: 220px;
+                height: 220px;
+            }
+        }
+        /* FireShield application experience */
+        .app-button.secondary { background: transparent; border: 1px solid var(--border-color); box-shadow: none; }
+        .header-actions { display: flex; align-items: center; gap: .65rem; }
+        .view { display: none; }
+        .view.active { display: block; }
+        #landingView.active { display: block; }
+        .landing-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+        .auth-layout { max-width: 980px; margin: 2rem auto; display: grid; grid-template-columns: 1fr 420px; gap: 2.5rem; align-items: center; }
+        .auth-promo { padding: 2rem; }
+        .auth-promo h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; }
+        .auth-promo p { color: var(--text-muted); }
+        .auth-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 2rem; }
+        .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,.04); border-radius: 10px; padding: 4px; margin-bottom: 1.5rem; }
+        .auth-tab { border: 0; background: transparent; color: var(--text-muted); padding: .65rem; border-radius: 8px; cursor: pointer; }
+        .auth-tab.active { background: var(--primary); color: white; }
+        .form { display: grid; gap: 1rem; }
+        .form.hidden { display: none; }
+        .field { display: grid; gap: .35rem; }
+        .field label { color: var(--text-muted); font-size: .85rem; }
+        .field input, .field select { width: 100%; background: #0b110e; color: white; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: .75rem .85rem; font: inherit; }
+        .google-btn { background: white; color: #202124; border: 0; border-radius: 8px; padding: .75rem; font-weight: 700; cursor: pointer; }
+        .divider { text-align: center; color: var(--text-muted); font-size: .8rem; }
+        .auth-message { color: #ffb4b4; min-height: 1.2rem; font-size: .85rem; }
+        .app-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; min-height: 70vh; }
+        .app-sidebar { border-right: 1px solid var(--border-color); padding: 1.5rem 1rem; }
+        .app-nav { display: grid; gap: .4rem; }
+        .app-nav button { border: 0; background: transparent; color: var(--text-muted); text-align: left; padding: .75rem .9rem; border-radius: 8px; cursor: pointer; }
+        .app-nav button.active, .app-nav button:hover { background: rgba(45,161,86,.16); color: #fff; }
+        .app-content { padding: 1.5rem 2rem 3rem; min-width: 0; }
+        .app-section { display: none; }
+        .app-section.active { display: block; }
+        .page-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+        .page-heading h1 { font-size: 2rem; }
+        .page-heading p { color: var(--text-muted); }
+        .notification-bell { position: relative; border: 1px solid var(--border-color); background: var(--bg-card); color: white; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; }
+        .notification-count { position: absolute; right: -4px; top: -5px; background: var(--accent-red); font-size: .65rem; border-radius: 10px; padding: 1px 5px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+        .stat-card, .panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.25rem; }
+        .stat-card span { color: var(--text-muted); font-size: .8rem; }
+        .stat-card strong { display: block; font-size: 1.65rem; margin-top: .2rem; }
+        .dashboard-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.25rem; }
+        .chart { height: 190px; width: 100%; }
+        .risk-ring { width: 150px; height: 150px; border-radius: 50%; margin: 1rem auto; display: grid; place-items: center; background: conic-gradient(#fcbf49 0 32%, rgba(255,255,255,.08) 32%); }
+        .risk-ring-inner { width: 112px; height: 112px; border-radius: 50%; background: var(--bg-card); display: grid; place-items: center; text-align: center; }
+        .risk-list { display: grid; gap: .7rem; }
+        .risk-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: .55rem; }
+        .risk-level { font-size: .75rem; padding: .2rem .55rem; border-radius: 12px; background: rgba(252,191,73,.16); color: #fcbf49; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: .85rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+        th { color: var(--text-muted); font-size: .78rem; text-transform: uppercase; }
+        .severity { padding: .2rem .55rem; border-radius: 12px; font-size: .75rem; }
+        .severity.low { background: rgba(16,185,129,.15); color: #34d399; }
+        .severity.medium { background: rgba(252,191,73,.15); color: #fcbf49; }
+        .severity.high { background: rgba(214,40,40,.15); color: #f87171; }
+        .notification-list { display: grid; gap: .75rem; }
+        .notification-item { background: var(--bg-card); border: 1px solid var(--border-color); border-left: 3px solid var(--accent-orange); border-radius: 10px; padding: 1rem; }
+        .notification-item small { color: var(--text-muted); }
+        .profile-grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; }
+        .profile-avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg,var(--primary),var(--accent-orange)); display:grid; place-items:center; font-size:2.2rem; font-weight:800; margin: 0 auto 1rem; }
+        .toggle-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem 0; }
+        .toggle-row input { accent-color: var(--primary-light); width:18px; height:18px; }
+        .toast { position: fixed; right: 1.5rem; bottom: 1.5rem; background: #203126; border: 1px solid var(--primary-light); border-radius: 10px; padding: .85rem 1rem; transform: translateY(150%); transition: .3s; z-index: 300; }
+        .toast.show { transform: translateY(0); }
+        @media (max-width: 900px) {
+            .auth-layout, .app-layout, .dashboard-grid, .profile-grid { grid-template-columns: 1fr; }
+            .app-layout { display:block; }
+            .app-sidebar { border-right:0; border-bottom:1px solid var(--border-color); }
+            .app-nav { grid-template-columns: repeat(4,1fr); }
+            .app-nav button { text-align:center; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 600px) {
+            .header-container { padding:.8rem 1rem; }
+            .nav-links { display:none; }
+            .app-content { padding:1.25rem 1rem; }
+            .stat-grid { grid-template-columns:1fr; }
+            .auth-layout { margin:0 auto; }
+            .auth-promo { display:none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="brand" onclick="showView('landingView'); return false;">
+                <img class="brand-logo" src="Gemini_Generated_Image_ad211f4a0c2231e5.png" alt="FireShield logo">
+                FireShield
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="active" onclick="showView('landingView'); return false;">Ecosystem</a>
+                <a href="#technology" onclick="showView('landingView'); return false;">Technology</a>
+            </nav>
+            <div class="header-actions">
+                <button id="loginHeaderBtn" class="btn app-button secondary" onclick="showView('authView')">Log in</button>
+                <button id="registerHeaderBtn" class="btn" onclick="showAuth('register')">Register</button>
+                <button id="logoutBtn" class="btn app-button secondary" onclick="logout()" style="display:none">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="landingView" class="view active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badges"><span class="badge">IoT Forest Protection</span><span class="badge orange">Live monitoring</span></div>
+                    <h1>Defending nature through early detection</h1>
+                    <p>Monitor connected sensors, understand local risk, and receive timely alerts before forest fires spread.</p>
+                    <div class="landing-cta">
+                        <button class="btn" onclick="showView('authView')">Open FireShield</button>
+                        <button class="btn app-button secondary" onclick="showView('appView'); enterDemo()">View demo dashboard</button>
+                    </div>
+                </div>
+                <div class="logo-showcase"><div class="logo-svg-wrapper"><img class="logo-image" src="Gemini_Generated_Image_ad211f4a0c2231e5.png" alt="FireShield logo"></div></div>
+            </div>
+            <section class="features-grid" id="technology">
+                <div class="card"><div class="card-icon">📡</div><h3>LoRaWAN & Satellites</h3><p>Wide-area connectivity keeps remote forest sensor networks reachable.</p></div>
+                <div class="card"><div class="card-icon">🔥</div><h3>Thermal & Smoke AI</h3><p>Sensor trends are combined to detect early heat and smoke anomalies.</p></div>
+                <div class="card"><div class="card-icon">🔔</div><h3>Actionable Alerts</h3><p>Receive risk notifications and review events from one personal dashboard.</p></div>
+            </section>
+        </section>
+
+        <section id="authView" class="view">
+            <div class="auth-layout">
+                <div class="auth-promo"><h1>Welcome to FireShield</h1><p>Sign in to personalize monitoring areas, alert thresholds, notification preferences, and response history.</p></div>
+                <div class="auth-card">
+                    <div class="auth-tabs"><button class="auth-tab active" id="loginTab" onclick="showAuth('login')">Log in</button><button class="auth-tab" id="registerTab" onclick="showAuth('register')">Register</button></div>
+                    <form id="loginForm" class="form">
+                        <div class="field"><label>Email</label><input id="loginEmail" type="email" value="forest.guard@example.com" required></div>
+                        <div class="field"><label>Password</label><input id="loginPassword" type="password" value="demo1234" required></div>
+                        <div class="auth-message" id="loginMessage"></div>
+                        <button class="btn" type="submit">Log in</button>
+                        <div class="divider">or</div>
+                        <button class="google-btn" type="button" onclick="googleSignIn()">G &nbsp; Continue with Google</button>
+                    </form>
+                    <form id="registerForm" class="form hidden">
+                        <div class="field"><label>Full name</label><input id="registerName" type="text" required></div>
+                        <div class="field"><label>Email</label><input id="registerEmail" type="email" required></div>
+                        <div class="field"><label>Password</label><input id="registerPassword" type="password" minlength="6" required></div>
+                        <div class="auth-message" id="registerMessage"></div>
+                        <button class="btn" type="submit">Create account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="appView" class="view">
+            <div class="app-layout">
+                <aside class="app-sidebar">
+                    <div class="app-nav">
+                        <button class="active" onclick="showAppSection('dashboardSection', this)">▦ Dashboard</button>
+                        <button onclick="showAppSection('historySection', this)">◷ History</button>
+                        <button onclick="showAppSection('notificationsSection', this)">🔔 Notifications</button>
+                        <button onclick="showAppSection('profileSection', this)">◎ Profile</button>
+                    </div>
+                </aside>
+                <div class="app-content">
+                    <section id="dashboardSection" class="app-section active">
+                        <div class="page-heading"><div><h1 id="dashboardGreeting">Good morning</h1><p>Navaluenga Sector · Live sensor overview</p></div><button class="notification-bell" onclick="showAppSection('notificationsSection', document.querySelectorAll('.app-nav button')[2])">🔔<span class="notification-count" id="notificationCount">3</span></button></div>
+                        <div class="stat-grid">
+                            <div class="stat-card"><span>Ambient temperature</span><strong id="appTemp">24.2°C</strong></div>
+                            <div class="stat-card"><span>Smoke level</span><strong id="appSmoke">12 ppm</strong></div>
+                            <div class="stat-card"><span>Network</span><strong id="appSignal">-88 dBm</strong></div>
+                            <div class="stat-card"><span>Active sensors</span><strong>24 / 24</strong></div>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="panel"><h3>Temperature & smoke trend</h3><svg class="chart" id="trendChart" viewBox="0 0 600 190" preserveAspectRatio="none"><path d="M0 150 C60 145 90 120 150 132 S250 90 300 105 S400 70 450 92 S530 55 600 72" fill="none" stroke="#f77f00" stroke-width="4"/><path d="M0 165 C80 160 120 145 180 155 S300 130 360 140 S500 110 600 125" fill="none" stroke="#20b2aa" stroke-width="3"/></svg></div>
+                            <div class="panel"><h3>Regional fire risk</h3><div class="risk-ring" id="riskRing"><div class="risk-ring-inner"><div><strong id="riskValue">32%</strong><br><small>Moderate</small></div></div></div></div>
+                        </div>
+                    </section>
+
+                    <section id="historySection" class="app-section">
+                        <div class="page-heading"><div><h1>Event history</h1><p>Recent detections and system activity</p></div></div>
+                        <div class="panel table-wrap"><table><thead><tr><th>Date & time</th><th>Location</th><th>Event</th><th>Level</th><th>Status</th></tr></thead><tbody id="historyTable">
+                            <tr><td>Today, 10:42</td><td>Navaluenga N-3</td><td>Temperature increase</td><td><span class="severity medium">Medium</span></td><td>Monitoring</td></tr>
+                            <tr><td>Yesterday, 18:15</td><td>North ridge</td><td>Smoke threshold crossing</td><td><span class="severity high">High</span></td><td>Resolved</td></tr>
+                            <tr><td>Dec 17, 09:03</td><td>Sector C</td><td>Battery maintenance</td><td><span class="severity low">Low</span></td><td>Completed</td></tr>
+                        </tbody></table></div>
+                    </section>
+
+                    <section id="notificationsSection" class="app-section">
+                        <div class="page-heading"><div><h1>Notifications</h1><p>Real-time alerts and account updates</p></div></div>
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-item"><strong>Moderate risk detected</strong><p>Temperatures increased near Navaluenga N-3.</p><small>2 minutes ago</small></div>
+                            <div class="notification-item"><strong>Sensor NS-14 reconnected</strong><p>LoRa connection restored.</p><small>18 minutes ago</small></div>
+                            <div class="notification-item"><strong>Daily report ready</strong><p>The last 24 hours of sensor activity are available.</p><small>1 hour ago</small></div>
+                        </div>
+                    </section>
+
+                    <section id="profileSection" class="app-section">
+                        <div class="page-heading"><div><h1>Your profile</h1><p>Personal details and monitoring preferences</p></div></div>
+                        <div class="profile-grid">
+                            <div class="panel" style="text-align:center"><div class="profile-avatar" id="profileAvatar">FG</div><strong id="profileNameText">Forest Guard</strong><p id="profileEmailText" style="color:var(--text-muted)">forest.guard@example.com</p></div>
+                            <div class="panel">
+                                <form id="profileForm" class="form">
+                                    <div class="field"><label>Display name</label><input id="profileName" value="Forest Guard"></div>
+                                    <div class="field"><label>Email</label><input id="profileEmail" type="email" value="forest.guard@example.com"></div>
+                                    <div class="field"><label>Primary region</label><select id="profileRegion"><option>Navaluenga, Ávila</option><option>Sierra de Gredos</option><option>Custom area</option></select></div>
+                                    <div class="toggle-row"><span>Push notifications</span><input id="pushPref" type="checkbox" checked></div>
+                                    <div class="toggle-row"><span>Daily risk summary</span><input id="summaryPref" type="checkbox" checked></div>
+                                    <button class="btn" type="submit">Save preferences</button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>© 2026 FireShield Project • Forest Fire Early Detection & IoT Shield</p></footer>
+    <div class="toast" id="toast">Preferences saved</div>
+
+    <script>
+        function showView(id) {
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAuth(tab) {
+            showView('authView');
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+        }
+
+        function enterDemo(name = 'Forest Guard', email = 'forest.guard@example.com') {
+            showView('appView');
+            document.getElementById('loginHeaderBtn').style.display = 'none';
+            document.getElementById('registerHeaderBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+            updateProfile(name, email);
+            const hour = new Date().getHours();
+            document.getElementById('dashboardGreeting').textContent = hour < 12 ? `Good morning, ${name}` : hour < 18 ? `Good afternoon, ${name}` : `Good evening, ${name}`;
+        }
+
+        function updateProfile(name, email) {
+            document.getElementById('profileName').value = name;
+            document.getElementById('profileEmail').value = email;
+            document.getElementById('profileNameText').textContent = name;
+            document.getElementById('profileEmailText').textContent = email;
+            document.getElementById('profileAvatar').textContent = name.split(/\s+/).map(part => part[0]).join('').substring(0,2).toUpperCase();
+        }
+
+        function googleSignIn() {
+            enterDemo('Google User', 'google.user@example.com');
+        }
+
+        function logout() {
+            showView('landingView');
+            document.getElementById('loginHeaderBtn').style.display = 'inline-block';
+            document.getElementById('registerHeaderBtn').style.display = 'inline-block';
+            document.getElementById('logoutBtn').style.display = 'none';
+        }
+
+        function showAppSection(id, button) {
+            document.querySelectorAll('.app-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.app-nav button').forEach(nav => nav.classList.remove('active'));
+            if (button) button.classList.add('active');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', event => {
+            event.preventDefault();
+            enterDemo('Forest Guard', document.getElementById('loginEmail').value);
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', event => {
+            event.preventDefault();
+            enterDemo(document.getElementById('registerName').value || 'New User', document.getElementById('registerEmail').value);
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', event => {
+            event.preventDefault();
+            updateProfile(document.getElementById('profileName').value, document.getElementById('profileEmail').value);
+            showToast('Preferences saved');
+        });
+
+        setInterval(() => {
+            if (!document.getElementById('appView').classList.contains('active')) return;
+            const temp = (23 + Math.random() * 4).toFixed(1);
+            const smoke = Math.floor(10 + Math.random() * 12);
+            const rssi = -Math.floor(82 + Math.random() * 10);
+            document.getElementById('appTemp').textContent = `${temp}°C`;
+            document.getElementById('appSmoke').textContent = `${smoke} ppm`;
+            document.getElementById('appSignal').textContent = `${rssi} dBm`;
+        }, 3000);
+    </script>
+</body>
+</html>
