@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FireShield — Forest Fire Prevention & IoT Ecosystem</title>
+    <meta name="description" content="FireShield connects forest sensors, wildfire risk insights, and early alerts in one monitoring ecosystem.">
+    <meta name="theme-color" content="#0b110e">
+    <title>FireShield — Wildfire Risk Monitoring & Early Alerts</title>
+    <link rel="icon" type="image/png" href="fire-shield-logo.png">
     <style>
-        /* Modern Reset & CSS Variables */
         :root {
             --bg-dark: #0b110e;
             --bg-card: #121d17;
             --bg-card-hover: #192b21;
+            --bg-elevated: #0e1a14;
             --primary: #1e6b38;
             --primary-light: #2da156;
             --accent-orange: #f77f00;
@@ -17,7 +20,7 @@
             --accent-gold: #fcbf49;
             --accent-cyan: #20b2aa;
             --text-light: #f4f7f5;
-            --text-muted: #94a99d;
+            --text-muted: #9db1a5;
             --border-color: rgba(45, 161, 86, 0.2);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -29,22 +32,80 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+        }
+
         body {
+            min-height: 100vh;
             background-color: var(--bg-dark);
             color: var(--text-light);
             font-family: var(--font-family);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(30, 107, 56, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(247, 127, 0, 0.12) 0%, transparent 40%);
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(30, 107, 56, 0.2) 0%, transparent 38%),
+                radial-gradient(circle at 90% 75%, rgba(247, 127, 0, 0.12) 0%, transparent 40%);
             background-attachment: fixed;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            background: var(--accent-gold);
+            color: #111;
+            font-weight: 700;
+            transform: translateY(-160%);
+            transition: transform 0.2s ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .icon-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .icon {
+            width: 1.15rem;
+            height: 1.15rem;
+            flex: 0 0 auto;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .google-icon {
+            stroke: none;
         }
 
         header {
             border-bottom: 1px solid var(--border-color);
-            background: rgba(11, 17, 14, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(11, 17, 14, 0.86);
+            backdrop-filter: blur(14px);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -57,10 +118,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1.5rem;
         }
 
         .brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.75rem;
             font-weight: 800;
@@ -76,16 +138,18 @@
             object-fit: contain;
         }
 
-        .brand span {
+        .brand-accent {
             color: var(--accent-orange);
         }
 
         .nav-links {
             display: flex;
+            align-items: center;
             gap: 1.5rem;
         }
 
         .nav-links a {
+            position: relative;
             color: var(--text-muted);
             text-decoration: none;
             font-size: 0.95rem;
@@ -93,19 +157,51 @@
             transition: var(--transition);
         }
 
-        .nav-links a:hover, .nav-links a.active {
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--primary-light);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="location"] {
             color: var(--primary-light);
         }
 
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="location"]::after {
+            transform: scaleX(1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 42px;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid transparent;
+            border-radius: 9px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: #fff;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            text-decoration: none;
+            font: inherit;
             font-weight: 600;
             font-size: 0.9rem;
-            border: none;
+            text-decoration: none;
             cursor: pointer;
             transition: var(--transition);
             box-shadow: 0 4px 15px rgba(30, 107, 56, 0.3);
@@ -113,8 +209,64 @@
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(30, 107, 56, 0.5);
             background: linear-gradient(135deg, var(--primary-light), #38c16c);
+            box-shadow: 0 6px 20px rgba(30, 107, 56, 0.5);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-color);
+            box-shadow: none;
+            color: var(--text-light);
+        }
+
+        .btn.secondary:hover {
+            background: rgba(45, 161, 86, 0.16);
+            border-color: var(--primary-light);
+            box-shadow: none;
+        }
+
+        .language-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .language-switch > .icon {
+            margin-left: 0.4rem;
+            color: var(--text-muted);
+        }
+
+        .language-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            min-height: 32px;
+            padding: 0.35rem 0.6rem;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .language-btn:hover {
+            background: rgba(45, 161, 86, 0.16);
+            color: var(--text-light);
+        }
+
+        .language-btn.active {
+            background: var(--primary);
+            color: #fff;
         }
 
         main {
@@ -123,22 +275,30 @@
             padding: 3rem 2rem;
         }
 
-        /* Hero Showcase Section */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
         .hero {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 4rem;
             align-items: center;
             margin-bottom: 5rem;
         }
 
         .hero-content h1 {
-            font-size: 3.5rem;
-            line-height: 1.15;
+            font-size: clamp(2.6rem, 5vw, 3.8rem);
+            line-height: 1.12;
             font-weight: 800;
             margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff 60%, var(--accent-gold));
+            background: linear-gradient(135deg, #ffffff 55%, var(--accent-gold));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -146,13 +306,14 @@
             font-size: 1.15rem;
             color: var(--text-muted);
             margin-bottom: 2rem;
+            max-width: 58ch;
         }
 
         .hero-badges {
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .badge {
@@ -169,48 +330,107 @@
 
         .badge.orange {
             background: rgba(247, 127, 0, 0.15);
-            border-color: rgba(247, 127, 0, 0.3);
+            border-color: rgba(247, 127, 0, 0.35);
             color: var(--accent-orange);
         }
 
-        /* Logo Interactive Container */
+        .landing-cta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-stats div {
+            padding-right: 0.75rem;
+        }
+
+        .hero-stats dt {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-stats dd {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
         .logo-showcase {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at center, #15251d 0%, var(--bg-card) 100%);
+            min-height: 420px;
+            padding: 3rem;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #17291f 0%, var(--bg-card) 70%);
             border: 1px solid var(--border-color);
             border-radius: 24px;
-            padding: 3rem;
-            position: relative;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
             transition: var(--transition);
         }
 
         .logo-showcase:hover {
             box-shadow: 0 20px 45px rgba(30, 107, 56, 0.25);
+            border-color: rgba(45, 161, 86, 0.4);
         }
 
-        /* Interactive SVG Logo Mark */
-        .logo-svg-wrapper {
+        .logo-showcase::before,
+        .logo-showcase::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(45, 161, 86, 0.16);
+            border-radius: 50%;
+        }
+
+        .logo-showcase::before {
+            width: 340px;
+            height: 340px;
+        }
+
+        .logo-showcase::after {
+            width: 240px;
+            height: 240px;
+            border-style: dashed;
+            border-color: rgba(247, 127, 0, 0.18);
+        }
+
+        .logo-stage {
+            position: relative;
+            z-index: 1;
             width: 280px;
             height: 280px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.35));
             animation: float 6s ease-in-out infinite;
         }
 
-        .logo-svg-wrapper .logo-image {
+        .logo-image {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
 
-        .logo-svg-wrapper .logo-svg {
-            display: none;
+        .logo-caption {
+            position: relative;
+            z-index: 1;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         @keyframes float {
@@ -218,71 +438,36 @@
             50% { transform: translateY(-10px); }
         }
 
-        .logo-svg {
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
+        .section-heading {
+            max-width: 660px;
+            margin-bottom: 2rem;
         }
 
-        /* Logo Animation Effects */
-        .signal-wave {
-            animation: pulse-wave 2.5s infinite ease-in-out;
-            transform-origin: 150px 105px;
-        }
-        .signal-wave-1 { animation-delay: 0s; }
-        .signal-wave-2 { animation-delay: 0.5s; }
-        .signal-wave-3 { animation-delay: 1s; }
-
-        @keyframes pulse-wave {
-            0%, 100% { opacity: 0.4; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1.05); }
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 0.6rem;
+            color: var(--accent-orange);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
         }
 
-        .flame-path {
-            animation: flicker 1.8s infinite alternate ease-in-out;
-            transform-origin: bottom center;
-        }
-        .flame-left { animation-delay: 0.2s; }
-        .flame-right { animation-delay: 0.4s; }
-
-        @keyframes flicker {
-            0% { transform: scaleY(0.95) skewX(-1deg); filter: brightness(0.95); }
-            100% { transform: scaleY(1.05) skewX(1deg); filter: brightness(1.15); }
+        .section-heading h2,
+        .dashboard-widget h2 {
+            font-size: 2.1rem;
+            line-height: 1.2;
+            margin-bottom: 0.65rem;
         }
 
-        /* Interactive Controls */
-        .controls-panel {
-            width: 100%;
-            margin-top: 2rem;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
+        .section-heading p {
+            color: var(--text-muted);
         }
 
-        .ctrl-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-light);
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .ctrl-btn:hover, .ctrl-btn.active {
-            background: var(--primary);
-            border-color: var(--primary-light);
-        }
-
-        /* Features Section */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
         }
 
         .card {
@@ -302,15 +487,34 @@
         }
 
         .card-icon {
-            font-size: 2rem;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
             margin-bottom: 1.25rem;
-            display: inline-block;
+            border-radius: 14px;
+            color: var(--primary-light);
+            background: rgba(45, 161, 86, 0.14);
+        }
+
+        .card-icon .icon {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+
+        .card-icon.orange {
+            color: var(--accent-orange);
+            background: rgba(247, 127, 0, 0.14);
+        }
+
+        .card-icon.cyan {
+            color: var(--accent-cyan);
+            background: rgba(32, 178, 170, 0.14);
         }
 
         .card h3 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 0.75rem;
-            color: #fff;
         }
 
         .card p {
@@ -318,52 +522,45 @@
             font-size: 0.95rem;
         }
 
-        /* Interactive Live Dashboard Widget */
         .dashboard-widget {
-            background: #0e1a14;
+            background: var(--bg-elevated);
             border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 2rem;
-            margin-top: 5rem;
+            margin-top: 4rem;
         }
 
         .dash-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 1rem;
             margin-bottom: 1.5rem;
         }
 
-        .dash-status {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            font-weight: 600;
+        .dash-header h2 {
+            margin-bottom: 0;
+        }
+
+        .demo-tag {
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(252, 191, 73, 0.3);
+            background: rgba(252, 191, 73, 0.12);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: #10b981;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px #10b981;
-            animation: blink 1.5s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
         }
 
         .dash-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1.25rem;
         }
 
         .metric {
@@ -375,17 +572,562 @@
         }
 
         .metric-val {
+            display: block;
             font-size: 1.8rem;
             font-weight: 700;
             color: var(--accent-gold);
             margin: 0.25rem 0;
         }
 
-        .metric-label {
+        .metric-label,
+        .metric-detail {
+            display: block;
             font-size: 0.8rem;
             color: var(--text-muted);
+        }
+
+        .metric-label {
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+
+        .metric-detail {
+            margin-top: 0.35rem;
+            font-size: 0.75rem;
+        }
+
+        .dashboard-note {
+            margin-top: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .auth-layout {
+            max-width: 980px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .auth-promo h1 {
+            font-size: clamp(2.4rem, 5vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .auth-promo p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-tab {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 0.65rem;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .field label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            background: #0b110e;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem 0.85rem;
+            font: inherit;
+        }
+
+        .field-hint {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            background: white;
+            color: #202124;
+            border: 0;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .google-btn:hover {
+            background: #f1f3f4;
+            transform: translateY(-2px);
+        }
+
+        .google-icon {
+            width: 1.15rem;
+            height: 1.15rem;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .auth-message {
+            color: #ffb4b4;
+            min-height: 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .app-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 70vh;
+        }
+
+        .app-sidebar {
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+        }
+
+        .app-nav {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .app-nav button {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border-radius: 8px;
+            font: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .app-nav button.active,
+        .app-nav button:hover {
+            background: rgba(45, 161, 86, 0.16);
+            color: #fff;
+        }
+
+        .app-content {
+            padding: 1.5rem 2rem 3rem;
+            min-width: 0;
+        }
+
+        .app-section {
+            display: none;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-heading h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        .page-heading p {
+            color: var(--text-muted);
+        }
+
+        .notification-bell {
+            position: relative;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .notification-bell:hover {
+            border-color: var(--primary-light);
+            background: var(--bg-card-hover);
+        }
+
+        .notification-count {
+            position: absolute;
+            right: -4px;
+            top: -5px;
+            min-width: 18px;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.65rem;
+            line-height: 18px;
+            border-radius: 10px;
+            padding: 0 5px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card,
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        .stat-card span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.65rem;
+            margin-top: 0.2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .regions-panel {
+            margin-bottom: 1.25rem;
+        }
+
+        .regions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .regions-header .panel-title {
+            margin-bottom: 0.25rem;
+        }
+
+        .regions-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .region-card {
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .region-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .region-card h4 {
+            font-size: 1rem;
+        }
+
+        .region-status {
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .region-status.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .region-status.watch {
+            background: rgba(252, 191, 73, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .region-detail {
+            margin: 0.35rem 0 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .region-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.8rem;
+        }
+
+        .region-meta span {
+            color: var(--text-muted);
+        }
+
+        .region-risk.low {
+            color: #34d399;
+        }
+
+        .region-risk.moderate {
+            color: var(--accent-gold);
+        }
+
+        .region-risk.high {
+            color: #f87171;
+        }
+
+        .region-note {
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .panel h3,
+        .panel-title {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .chart {
+            display: block;
+            height: 190px;
+            width: 100%;
+        }
+
+        .risk-ring {
+            --risk: 32%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 1rem auto;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(var(--accent-gold) 0 var(--risk), rgba(255, 255, 255, 0.08) var(--risk) 100%);
+            transition: background 0.4s ease;
+        }
+
+        .risk-ring-inner {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: grid;
+            place-items: center;
+            text-align: center;
+        }
+
+        .risk-ring-inner strong {
+            font-size: 1.6rem;
+        }
+
+        .risk-ring-inner small {
+            color: var(--accent-gold);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+
+        .severity,
+        .risk-level {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .severity.low,
+        .risk-level.low {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .severity.medium,
+        .risk-level.medium {
+            background: rgba(252, 191, 73, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .severity.high,
+        .risk-level.high {
+            background: rgba(214, 40, 40, 0.15);
+            color: #f87171;
+        }
+
+        .notification-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .notification-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-orange);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .notification-item small {
+            color: var(--text-muted);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.25rem;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent-orange));
+            display: grid;
+            place-items: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-card p {
+            color: var(--text-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.65rem 0;
+        }
+
+        .toggle-row input {
+            accent-color: var(--primary-light);
+            width: 18px;
+            height: 18px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            max-width: calc(100vw - 3rem);
+            background: #203126;
+            border: 1px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            transform: translateY(150%);
+            transition: transform 0.3s ease;
+            z-index: 300;
+        }
+
+        .toast.show {
+            transform: translateY(0);
         }
 
         footer {
@@ -398,169 +1140,380 @@
             margin-top: 6rem;
         }
 
-        /* Responsive Design */
         @media (max-width: 900px) {
             .hero {
                 grid-template-columns: 1fr;
                 gap: 2.5rem;
                 text-align: center;
             }
-            .hero-content h1 {
-                font-size: 2.5rem;
+
+            .hero-content p {
+                margin-inline: auto;
             }
-            .hero-badges {
+
+            .hero-badges,
+            .hero-stats,
+            .landing-cta {
                 justify-content: center;
             }
+
             .logo-showcase {
-                padding: 2rem;
+                max-width: 460px;
+                margin: 0 auto;
             }
-            .logo-svg-wrapper {
+
+            .auth-layout,
+            .app-layout,
+            .dashboard-grid,
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-promo {
+                text-align: center;
+            }
+
+            .app-layout {
+                display: block;
+            }
+
+            .app-sidebar {
+                border-right: 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .app-nav {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .app-nav button {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-container {
+                padding: 0.8rem 1rem;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .brand {
+                margin-right: auto;
+                font-size: 1.25rem;
+            }
+
+            .brand-logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                gap: 1.25rem;
+                overflow-x: auto;
+                padding-bottom: 0.25rem;
+            }
+
+            .header-actions {
+                gap: 0.4rem;
+            }
+
+            .header-actions .btn,
+            .language-btn {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.8rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .hero-stats div {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                padding-bottom: 0.4rem;
+            }
+
+            .logo-showcase {
+                min-height: 340px;
+                padding: 1.5rem;
+            }
+
+            .logo-showcase::before {
+                width: 280px;
+                height: 280px;
+            }
+
+            .logo-showcase::after {
+                width: 200px;
+                height: 200px;
+            }
+
+            .logo-stage {
                 width: 220px;
                 height: 220px;
             }
+
+            .features-grid,
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-widget,
+            .auth-card {
+                padding: 1.5rem;
+            }
+
+            .app-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .app-nav button {
+                font-size: 0.85rem;
+            }
+
+            .app-content {
+                padding: 1.25rem 1rem;
+            }
+
+            .page-heading h1 {
+                font-size: 1.6rem;
+            }
         }
-        /* FireShield application experience */
-        .app-button.secondary { background: transparent; border: 1px solid var(--border-color); box-shadow: none; }
-        .header-actions { display: flex; align-items: center; gap: .65rem; }
-        .view { display: none; }
-        .view.active { display: block; }
-        #landingView.active { display: block; }
-        .landing-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
-        .auth-layout { max-width: 980px; margin: 2rem auto; display: grid; grid-template-columns: 1fr 420px; gap: 2.5rem; align-items: center; }
-        .auth-promo { padding: 2rem; }
-        .auth-promo h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; }
-        .auth-promo p { color: var(--text-muted); }
-        .auth-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 2rem; }
-        .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,.04); border-radius: 10px; padding: 4px; margin-bottom: 1.5rem; }
-        .auth-tab { border: 0; background: transparent; color: var(--text-muted); padding: .65rem; border-radius: 8px; cursor: pointer; }
-        .auth-tab.active { background: var(--primary); color: white; }
-        .form { display: grid; gap: 1rem; }
-        .form.hidden { display: none; }
-        .field { display: grid; gap: .35rem; }
-        .field label { color: var(--text-muted); font-size: .85rem; }
-        .field input, .field select { width: 100%; background: #0b110e; color: white; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: .75rem .85rem; font: inherit; }
-        .google-btn { background: white; color: #202124; border: 0; border-radius: 8px; padding: .75rem; font-weight: 700; cursor: pointer; }
-        .divider { text-align: center; color: var(--text-muted); font-size: .8rem; }
-        .auth-message { color: #ffb4b4; min-height: 1.2rem; font-size: .85rem; }
-        .app-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; min-height: 70vh; }
-        .app-sidebar { border-right: 1px solid var(--border-color); padding: 1.5rem 1rem; }
-        .app-nav { display: grid; gap: .4rem; }
-        .app-nav button { border: 0; background: transparent; color: var(--text-muted); text-align: left; padding: .75rem .9rem; border-radius: 8px; cursor: pointer; }
-        .app-nav button.active, .app-nav button:hover { background: rgba(45,161,86,.16); color: #fff; }
-        .app-content { padding: 1.5rem 2rem 3rem; min-width: 0; }
-        .app-section { display: none; }
-        .app-section.active { display: block; }
-        .page-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
-        .page-heading h1 { font-size: 2rem; }
-        .page-heading p { color: var(--text-muted); }
-        .notification-bell { position: relative; border: 1px solid var(--border-color); background: var(--bg-card); color: white; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; }
-        .notification-count { position: absolute; right: -4px; top: -5px; background: var(--accent-red); font-size: .65rem; border-radius: 10px; padding: 1px 5px; }
-        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
-        .stat-card, .panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.25rem; }
-        .stat-card span { color: var(--text-muted); font-size: .8rem; }
-        .stat-card strong { display: block; font-size: 1.65rem; margin-top: .2rem; }
-        .dashboard-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.25rem; }
-        .chart { height: 190px; width: 100%; }
-        .risk-ring { width: 150px; height: 150px; border-radius: 50%; margin: 1rem auto; display: grid; place-items: center; background: conic-gradient(#fcbf49 0 32%, rgba(255,255,255,.08) 32%); }
-        .risk-ring-inner { width: 112px; height: 112px; border-radius: 50%; background: var(--bg-card); display: grid; place-items: center; text-align: center; }
-        .risk-list { display: grid; gap: .7rem; }
-        .risk-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: .55rem; }
-        .risk-level { font-size: .75rem; padding: .2rem .55rem; border-radius: 12px; background: rgba(252,191,73,.16); color: #fcbf49; }
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: .85rem; border-bottom: 1px solid rgba(255,255,255,.08); }
-        th { color: var(--text-muted); font-size: .78rem; text-transform: uppercase; }
-        .severity { padding: .2rem .55rem; border-radius: 12px; font-size: .75rem; }
-        .severity.low { background: rgba(16,185,129,.15); color: #34d399; }
-        .severity.medium { background: rgba(252,191,73,.15); color: #fcbf49; }
-        .severity.high { background: rgba(214,40,40,.15); color: #f87171; }
-        .notification-list { display: grid; gap: .75rem; }
-        .notification-item { background: var(--bg-card); border: 1px solid var(--border-color); border-left: 3px solid var(--accent-orange); border-radius: 10px; padding: 1rem; }
-        .notification-item small { color: var(--text-muted); }
-        .profile-grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; }
-        .profile-avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg,var(--primary),var(--accent-orange)); display:grid; place-items:center; font-size:2.2rem; font-weight:800; margin: 0 auto 1rem; }
-        .toggle-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem 0; }
-        .toggle-row input { accent-color: var(--primary-light); width:18px; height:18px; }
-        .toast { position: fixed; right: 1.5rem; bottom: 1.5rem; background: #203126; border: 1px solid var(--primary-light); border-radius: 10px; padding: .85rem 1rem; transform: translateY(150%); transition: .3s; z-index: 300; }
-        .toast.show { transform: translateY(0); }
-        @media (max-width: 900px) {
-            .auth-layout, .app-layout, .dashboard-grid, .profile-grid { grid-template-columns: 1fr; }
-            .app-layout { display:block; }
-            .app-sidebar { border-right:0; border-bottom:1px solid var(--border-color); }
-            .app-nav { grid-template-columns: repeat(4,1fr); }
-            .app-nav button { text-align:center; }
-            .stat-grid { grid-template-columns: repeat(2,1fr); }
-        }
-        @media (max-width: 600px) {
-            .header-container { padding:.8rem 1rem; }
-            .nav-links { display:none; }
-            .app-content { padding:1.25rem 1rem; }
-            .stat-grid { grid-template-columns:1fr; }
-            .auth-layout { margin:0 auto; }
-            .auth-promo { display:none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#mainContent" data-i18n="skipToContent">Skip to content</a>
+
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-signal" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"></path>
+        </symbol>
+        <symbol id="icon-flame" viewBox="0 0 24 24">
+            <path d="M12 3s4.2 3.5 4.2 7.4c0 1.5-.7 2.7-1.8 3.6.2-2.3-1.2-4.1-2.6-5.1-.2 2.2-1.5 3.2-2.7 4.5-1 1.1-1.6 2.4-1.6 4A5.5 5.5 0 0 0 12 21a5.5 5.5 0 0 0 5.5-5.6c0-4.4-5.5-12.4-5.5-12.4Z"></path>
+        </symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+        </symbol>
+        <symbol id="icon-dashboard" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </symbol>
+        <symbol id="icon-history" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"></path>
+        </symbol>
+        <symbol id="icon-google" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"></path>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"></path>
+            <path fill="#FBBC05" d="M5.84 14.09A6.99 6.99 0 0 1 5.48 12c0-.76.13-1.5.36-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.47 1.18 4.93l3.66-2.84Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.45 14.97.5 12 .5 7.7.5 3.99 2.97 2.18 7.07l3.66 2.84C6.71 6.68 9.14 4.75 12 4.75Z"></path>
+        </symbol>
+    </svg>
 
     <header>
         <div class="header-container">
-            <a href="#" class="brand" onclick="showView('landingView'); return false;">
-                <img class="brand-logo" src="Gemini_Generated_Image_ad211f4a0c2231e5.png" alt="FireShield logo">
-                FireShield
+            <a class="brand" href="#ecosystem" data-landing-link data-i18n-aria-label="homeAria" aria-label="FireShield home">
+                <img class="brand-logo" src="fire-shield-logo.png" alt="FireShield logo" width="44" height="44" data-i18n-alt="logoAlt" decoding="async">
+                <span>Fire<span class="brand-accent">Shield</span></span>
             </a>
-            <nav class="nav-links">
-                <a href="#" class="active" onclick="showView('landingView'); return false;">Ecosystem</a>
-                <a href="#technology" onclick="showView('landingView'); return false;">Technology</a>
+            <nav class="nav-links" data-i18n-aria-label="primaryNavAria" aria-label="Primary navigation">
+                <a href="#ecosystem" data-landing-link data-nav-link aria-current="location" data-i18n="navEcosystem">Ecosystem</a>
+                <a href="#technology" data-landing-link data-nav-link data-i18n="navTechnology">Technology</a>
             </nav>
             <div class="header-actions">
-                <button id="loginHeaderBtn" class="btn app-button secondary" onclick="showView('authView')">Log in</button>
-                <button id="registerHeaderBtn" class="btn" onclick="showAuth('register')">Register</button>
-                <button id="logoutBtn" class="btn app-button secondary" onclick="logout()" style="display:none">Log out</button>
+                <div class="language-switch" role="group" data-i18n-aria-label="switchLanguage" aria-label="Select language">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
+                    <button class="language-btn active" type="button" data-language="en" aria-pressed="true">EN</button>
+                    <button class="language-btn" type="button" data-language="es" aria-pressed="false">ES</button>
+                </div>
+                <button id="loginHeaderBtn" class="btn secondary" type="button" data-action="open-login" data-i18n="login">Log in</button>
+                <button id="registerHeaderBtn" class="btn" type="button" data-action="open-register" data-i18n="register">Register</button>
+                <button id="logoutBtn" class="btn secondary" type="button" data-action="logout" data-i18n="logout" hidden>Log out</button>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="mainContent">
         <section id="landingView" class="view active">
-            <div class="hero">
+            <div class="hero" id="ecosystem">
                 <div class="hero-content">
-                    <div class="hero-badges"><span class="badge">IoT Forest Protection</span><span class="badge orange">Live monitoring</span></div>
-                    <h1>Defending nature through early detection</h1>
-                    <p>Monitor connected sensors, understand local risk, and receive timely alerts before forest fires spread.</p>
+                    <div class="hero-badges">
+                        <span class="badge" data-i18n="heroBadgeOne">IoT Forest Protection</span>
+                        <span class="badge orange" data-i18n="heroBadgeTwo">Early-warning platform</span>
+                    </div>
+                    <h1 data-i18n="heroTitle">Defending nature through early detection</h1>
+                    <p data-i18n="heroText">Monitor connected sensors, understand local risk, and receive timely alerts before forest fires spread.</p>
                     <div class="landing-cta">
-                        <button class="btn" onclick="showView('authView')">Open FireShield</button>
-                        <button class="btn app-button secondary" onclick="showView('appView'); enterDemo()">View demo dashboard</button>
+                        <button class="btn" type="button" data-action="open-login" data-i18n="openApp">Open FireShield</button>
+                        <button class="btn secondary" type="button" data-action="demo" data-i18n="viewDemo">View demo dashboard</button>
+                    </div>
+                    <dl class="hero-stats">
+                        <div>
+                            <dt data-i18n="heroStatSensors">Connected sensors</dt>
+                            <dd>24/24</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="heroStatCoverage">Monitored area</dt>
+                            <dd>18 km²</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="heroStatAlerts">Alert channels</dt>
+                            <dd>3</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="logo-showcase">
+                    <div class="logo-stage">
+                        <img class="logo-image" src="fire-shield-logo.png" alt="FireShield logo" width="280" height="280" data-i18n-alt="logoAlt" decoding="async" fetchpriority="high">
+                    </div>
+                    <p class="logo-caption" data-i18n="logoCaption">FireShield emblem</p>
+                </div>
+            </div>
+
+            <section id="technology" aria-labelledby="technologyTitle">
+                <div class="section-heading">
+                    <span class="eyebrow" data-i18n="technologyEyebrow">Built for rapid response</span>
+                    <h2 id="technologyTitle" data-i18n="technologyTitle">Technology that reaches the field</h2>
+                    <p data-i18n="technologyText">A connected ecosystem that turns remote sensor readings into clear, actionable decisions.</p>
+                </div>
+                <div class="features-grid">
+                    <article class="card">
+                        <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#icon-signal"></use></svg></span>
+                        <h3 data-i18n="featureConnectivityTitle">LoRaWAN & Satellites</h3>
+                        <p data-i18n="featureConnectivityText">Wide-area connectivity keeps remote forest sensor networks reachable.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card-icon orange" aria-hidden="true"><svg class="icon"><use href="#icon-flame"></use></svg></span>
+                        <h3 data-i18n="featureDetectionTitle">Thermal & Smoke AI</h3>
+                        <p data-i18n="featureDetectionText">Sensor trends are combined to detect early heat and smoke anomalies.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card-icon cyan" aria-hidden="true"><svg class="icon"><use href="#icon-bell"></use></svg></span>
+                        <h3 data-i18n="featureAlertsTitle">Actionable Alerts</h3>
+                        <p data-i18n="featureAlertsText">Receive risk notifications and review events from one personal dashboard.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-widget" aria-labelledby="previewTitle">
+                <div class="dash-header">
+                    <div>
+                        <span class="eyebrow" data-i18n="previewEyebrow">Platform preview</span>
+                        <h2 id="previewTitle" data-i18n="previewTitle">Sensor data at a glance</h2>
+                    </div>
+                    <span class="demo-tag" data-i18n="demonstration">Demonstration</span>
+                </div>
+                <div class="dash-grid">
+                    <div class="metric">
+                        <span class="metric-label" data-i18n="previewSensors">Active sensors</span>
+                        <strong class="metric-val">24/24</strong>
+                        <span class="metric-detail" data-i18n="previewHealthy">All reporting normally</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label" data-i18n="previewTemperature">Temperature</span>
+                        <strong class="metric-val">24.2°C</strong>
+                        <span class="metric-detail" data-i18n="previewRange">Within expected range</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label" data-i18n="previewRisk">Regional risk</span>
+                        <strong class="metric-val">32%</strong>
+                        <span class="metric-detail" data-i18n="riskModerate">Moderate</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label" data-i18n="previewSmoke">Smoke level</span>
+                        <strong class="metric-val">12 ppm</strong>
+                        <span class="metric-detail" data-i18n="previewNormal">No anomaly detected</span>
                     </div>
                 </div>
-                <div class="logo-showcase"><div class="logo-svg-wrapper"><img class="logo-image" src="Gemini_Generated_Image_ad211f4a0c2231e5.png" alt="FireShield logo"></div></div>
-            </div>
-            <section class="features-grid" id="technology">
-                <div class="card"><div class="card-icon">📡</div><h3>LoRaWAN & Satellites</h3><p>Wide-area connectivity keeps remote forest sensor networks reachable.</p></div>
-                <div class="card"><div class="card-icon">🔥</div><h3>Thermal & Smoke AI</h3><p>Sensor trends are combined to detect early heat and smoke anomalies.</p></div>
-                <div class="card"><div class="card-icon">🔔</div><h3>Actionable Alerts</h3><p>Receive risk notifications and review events from one personal dashboard.</p></div>
+                <p class="dashboard-note" data-i18n="previewNote">Illustrative values shown for this product preview.</p>
             </section>
         </section>
 
         <section id="authView" class="view">
             <div class="auth-layout">
-                <div class="auth-promo"><h1>Welcome to FireShield</h1><p>Sign in to personalize monitoring areas, alert thresholds, notification preferences, and response history.</p></div>
+                <div class="auth-promo">
+                    <span class="eyebrow" data-i18n="authEyebrow">Personal monitoring</span>
+                    <h1 data-i18n="authPromoTitle">Welcome to FireShield</h1>
+                    <p data-i18n="authPromoText">Sign in to personalize monitoring areas, alert thresholds, notification preferences, and response history.</p>
+                </div>
                 <div class="auth-card">
-                    <div class="auth-tabs"><button class="auth-tab active" id="loginTab" onclick="showAuth('login')">Log in</button><button class="auth-tab" id="registerTab" onclick="showAuth('register')">Register</button></div>
-                    <form id="loginForm" class="form">
-                        <div class="field"><label>Email</label><input id="loginEmail" type="email" value="forest.guard@example.com" required></div>
-                        <div class="field"><label>Password</label><input id="loginPassword" type="password" value="demo1234" required></div>
-                        <div class="auth-message" id="loginMessage"></div>
-                        <button class="btn" type="submit">Log in</button>
-                        <div class="divider">or</div>
-                        <button class="google-btn" type="button" onclick="googleSignIn()">G &nbsp; Continue with Google</button>
+                    <div class="auth-tabs" role="tablist">
+                        <button id="loginTab" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="loginForm" data-auth-tab="login" data-i18n="loginTab">Log in</button>
+                        <button id="registerTab" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="registerForm" data-auth-tab="register" data-i18n="registerTab">Register</button>
+                    </div>
+                    <form id="loginForm" class="form" role="tabpanel" aria-labelledby="loginTab">
+                        <div class="field">
+                            <label for="loginEmail" data-i18n="emailLabel">Email</label>
+                            <input id="loginEmail" type="email" autocomplete="email" value="demo.user@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="loginPassword" data-i18n="passwordLabel">Password</label>
+                            <input id="loginPassword" type="password" autocomplete="current-password" value="demo1234" required>
+                        </div>
+                        <p class="field-hint" data-i18n="demoHint">Use any email and password to explore this prototype.</p>
+                        <p class="auth-message" id="loginMessage" role="alert"></p>
+                        <button class="btn" type="submit" data-i18n="login">Log in</button>
+                        <div class="divider" data-i18n="orDivider">or</div>
+                        <button class="google-btn" type="button" data-action="google-sign-in">
+                            <svg class="icon google-icon" aria-hidden="true"><use href="#icon-google"></use></svg>
+                            <span data-i18n="googleSignIn">Continue with Google</span>
+                        </button>
                     </form>
-                    <form id="registerForm" class="form hidden">
-                        <div class="field"><label>Full name</label><input id="registerName" type="text" required></div>
-                        <div class="field"><label>Email</label><input id="registerEmail" type="email" required></div>
-                        <div class="field"><label>Password</label><input id="registerPassword" type="password" minlength="6" required></div>
-                        <div class="auth-message" id="registerMessage"></div>
-                        <button class="btn" type="submit">Create account</button>
+                    <form id="registerForm" class="form" role="tabpanel" aria-labelledby="registerTab" hidden>
+                        <div class="field">
+                            <label for="registerName" data-i18n="fullNameLabel">Full name</label>
+                            <input id="registerName" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="registerEmail" data-i18n="emailLabel">Email</label>
+                            <input id="registerEmail" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="registerPassword" data-i18n="passwordLabel">Password</label>
+                            <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+                        </div>
+                        <p class="auth-message" id="registerMessage" role="alert"></p>
+                        <button class="btn" type="submit" data-i18n="createAccount">Create account</button>
                     </form>
                 </div>
             </div>
@@ -569,58 +1522,254 @@
         <section id="appView" class="view">
             <div class="app-layout">
                 <aside class="app-sidebar">
-                    <div class="app-nav">
-                        <button class="active" onclick="showAppSection('dashboardSection', this)">▦ Dashboard</button>
-                        <button onclick="showAppSection('historySection', this)">◷ History</button>
-                        <button onclick="showAppSection('notificationsSection', this)">🔔 Notifications</button>
-                        <button onclick="showAppSection('profileSection', this)">◎ Profile</button>
-                    </div>
+                    <nav class="app-nav" data-i18n-aria-label="dashboardNavAria" aria-label="Dashboard navigation">
+                        <button class="active" type="button" data-app-section="dashboardSection" aria-current="page">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+                            <span data-i18n="navDashboard">Dashboard</span>
+                        </button>
+                        <button type="button" data-app-section="historySection">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>
+                            <span data-i18n="navHistory">History</span>
+                        </button>
+                        <button type="button" data-app-section="notificationsSection">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+                            <span data-i18n="navNotifications">Notifications</span>
+                        </button>
+                        <button type="button" data-app-section="profileSection">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+                            <span data-i18n="navProfile">Profile</span>
+                        </button>
+                    </nav>
                 </aside>
                 <div class="app-content">
                     <section id="dashboardSection" class="app-section active">
-                        <div class="page-heading"><div><h1 id="dashboardGreeting">Good morning</h1><p>Navaluenga Sector · Live sensor overview</p></div><button class="notification-bell" onclick="showAppSection('notificationsSection', document.querySelectorAll('.app-nav button')[2])">🔔<span class="notification-count" id="notificationCount">3</span></button></div>
-                        <div class="stat-grid">
-                            <div class="stat-card"><span>Ambient temperature</span><strong id="appTemp">24.2°C</strong></div>
-                            <div class="stat-card"><span>Smoke level</span><strong id="appSmoke">12 ppm</strong></div>
-                            <div class="stat-card"><span>Network</span><strong id="appSignal">-88 dBm</strong></div>
-                            <div class="stat-card"><span>Active sensors</span><strong>24 / 24</strong></div>
+                        <div class="page-heading">
+                            <div>
+                                <h1 id="dashboardGreeting">Good morning, Demo User</h1>
+                                <p data-i18n="demoOverview">Navaluenga Sector · Simulated live sensor overview</p>
+                            </div>
+                            <button class="notification-bell" type="button" data-app-section="notificationsSection" data-i18n-aria-label="viewNotifications" aria-label="View notifications">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+                                <span class="notification-count" id="notificationCount">3</span>
+                            </button>
                         </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <span data-i18n="statTemperature">Ambient temperature</span>
+                                <strong id="appTemp">24.2°C</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span data-i18n="statSmoke">Smoke level</span>
+                                <strong id="appSmoke">12 ppm</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span data-i18n="statSignal">Network</span>
+                                <strong id="appSignal">-88 dBm</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span data-i18n="statActiveSensors">Active sensors</span>
+                                <strong>24 / 24</strong>
+                            </div>
+                        </div>
+                        <section class="panel regions-panel" aria-labelledby="regionsTitle">
+                            <div class="regions-header">
+                                <div>
+                                    <h3 class="panel-title" id="regionsTitle" data-i18n="regionsTitle">Monitored regions</h3>
+                                    <p data-i18n="regionsSubtitle">Demo coverage including areas affected by forest fires in Spain</p>
+                                </div>
+                                <span class="demo-tag" data-i18n="demonstration">Demonstration</span>
+                            </div>
+                            <div class="region-grid">
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Navaluenga</h4>
+                                        <span class="region-status active" data-i18n="regionActive">Active</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionNavaluengaDetail">Ávila, Castilla y León</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>8</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk moderate" data-i18n="riskModerate">Moderate</strong></div>
+                                </article>
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Zamora</h4>
+                                        <span class="region-status active" data-i18n="regionActive">Active</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionZamoraDetail">Castilla y León</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>6</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk high" data-i18n="riskHigh">High</strong></div>
+                                </article>
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Ourense</h4>
+                                        <span class="region-status active" data-i18n="regionActive">Active</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionOurenseDetail">Galicia</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>5</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk high" data-i18n="riskHigh">High</strong></div>
+                                </article>
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Sierra de Gredos</h4>
+                                        <span class="region-status watch" data-i18n="regionWatch">Watch</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionGredosDetail">Ávila and Cáceres</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>4</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk moderate" data-i18n="riskModerate">Moderate</strong></div>
+                                </article>
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Cáceres</h4>
+                                        <span class="region-status watch" data-i18n="regionWatch">Watch</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionCaceresDetail">Extremadura</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>3</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk moderate" data-i18n="riskModerate">Moderate</strong></div>
+                                </article>
+                                <article class="region-card">
+                                    <div class="region-card-head">
+                                        <h4>Guadalajara</h4>
+                                        <span class="region-status watch" data-i18n="regionWatch">Watch</span>
+                                    </div>
+                                    <p class="region-detail" data-i18n="regionGuadalajaraDetail">Castilla-La Mancha</p>
+                                    <div class="region-meta"><span data-i18n="sensorsLabel">Sensors</span><strong>3</strong></div>
+                                    <div class="region-meta"><span data-i18n="riskLabel">Risk</span><strong class="region-risk low" data-i18n="riskLow">Low</strong></div>
+                                </article>
+                            </div>
+                            <p class="region-note" data-i18n="regionNote">Regions, sensor counts, and risk levels are illustrative demo data, not a live incident feed.</p>
+                        </section>
                         <div class="dashboard-grid">
-                            <div class="panel"><h3>Temperature & smoke trend</h3><svg class="chart" id="trendChart" viewBox="0 0 600 190" preserveAspectRatio="none"><path d="M0 150 C60 145 90 120 150 132 S250 90 300 105 S400 70 450 92 S530 55 600 72" fill="none" stroke="#f77f00" stroke-width="4"/><path d="M0 165 C80 160 120 145 180 155 S300 130 360 140 S500 110 600 125" fill="none" stroke="#20b2aa" stroke-width="3"/></svg></div>
-                            <div class="panel"><h3>Regional fire risk</h3><div class="risk-ring" id="riskRing"><div class="risk-ring-inner"><div><strong id="riskValue">32%</strong><br><small>Moderate</small></div></div></div></div>
+                            <div class="panel">
+                                <h3 class="panel-title" data-i18n="chartTitle">Temperature & smoke trend</h3>
+                                <svg class="chart" viewBox="0 0 600 190" role="img" data-i18n-aria-label="chartAria" aria-label="Simulated temperature and smoke trends over time">
+                                    <path d="M0 150 C60 145 90 120 150 132 S250 90 300 105 S400 70 450 92 S530 55 600 72" fill="none" stroke="#f77f00" stroke-width="4"></path>
+                                    <path d="M0 165 C80 160 120 145 180 155 S300 130 360 140 S500 110 600 125" fill="none" stroke="#20b2aa" stroke-width="3"></path>
+                                </svg>
+                            </div>
+                            <div class="panel">
+                                <h3 class="panel-title" data-i18n="riskTitle">Regional fire risk</h3>
+                                <div class="risk-ring" id="riskRing" role="img" data-i18n-aria-label="riskAria" aria-label="Regional fire risk: 32 percent">
+                                    <div class="risk-ring-inner">
+                                        <div>
+                                            <strong id="riskValue">32%</strong><br>
+                                            <small id="riskLevel" data-i18n="riskModerate">Moderate</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
                     <section id="historySection" class="app-section">
-                        <div class="page-heading"><div><h1>Event history</h1><p>Recent detections and system activity</p></div></div>
-                        <div class="panel table-wrap"><table><thead><tr><th>Date & time</th><th>Location</th><th>Event</th><th>Level</th><th>Status</th></tr></thead><tbody id="historyTable">
-                            <tr><td>Today, 10:42</td><td>Navaluenga N-3</td><td>Temperature increase</td><td><span class="severity medium">Medium</span></td><td>Monitoring</td></tr>
-                            <tr><td>Yesterday, 18:15</td><td>North ridge</td><td>Smoke threshold crossing</td><td><span class="severity high">High</span></td><td>Resolved</td></tr>
-                            <tr><td>Dec 17, 09:03</td><td>Sector C</td><td>Battery maintenance</td><td><span class="severity low">Low</span></td><td>Completed</td></tr>
-                        </tbody></table></div>
+                        <div class="page-heading">
+                            <div>
+                                <h1 data-i18n="historyTitle">Event history</h1>
+                                <p data-i18n="historySubtitle">Recent detections and system activity</p>
+                            </div>
+                        </div>
+                        <div class="panel table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="colDateTime">Date & time</th>
+                                        <th data-i18n="colLocation">Location</th>
+                                        <th data-i18n="colEvent">Event</th>
+                                        <th data-i18n="colLevel">Level</th>
+                                        <th data-i18n="colStatus">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-i18n="historyToday">Today, 10:42</td>
+                                        <td>Navaluenga N-3</td>
+                                        <td data-i18n="historyTempEvent">Temperature increase</td>
+                                        <td><span class="severity medium" data-i18n="levelMedium">Medium</span></td>
+                                        <td data-i18n="statusMonitoring">Monitoring</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-i18n="historyYesterday">Yesterday, 18:15</td>
+                                        <td data-i18n="northRidge">North ridge</td>
+                                        <td data-i18n="historySmokeEvent">Smoke threshold crossing</td>
+                                        <td><span class="severity high" data-i18n="levelHigh">High</span></td>
+                                        <td data-i18n="statusResolved">Resolved</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-i18n="historyDecember">Dec 17, 09:03</td>
+                                        <td>Sector C</td>
+                                        <td data-i18n="historyBatteryEvent">Battery maintenance</td>
+                                        <td><span class="severity low" data-i18n="levelLow">Low</span></td>
+                                        <td data-i18n="statusCompleted">Completed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
 
                     <section id="notificationsSection" class="app-section">
-                        <div class="page-heading"><div><h1>Notifications</h1><p>Real-time alerts and account updates</p></div></div>
-                        <div class="notification-list" id="notificationList">
-                            <div class="notification-item"><strong>Moderate risk detected</strong><p>Temperatures increased near Navaluenga N-3.</p><small>2 minutes ago</small></div>
-                            <div class="notification-item"><strong>Sensor NS-14 reconnected</strong><p>LoRa connection restored.</p><small>18 minutes ago</small></div>
-                            <div class="notification-item"><strong>Daily report ready</strong><p>The last 24 hours of sensor activity are available.</p><small>1 hour ago</small></div>
+                        <div class="page-heading">
+                            <div>
+                                <h1 data-i18n="notificationsTitle">Notifications</h1>
+                                <p data-i18n="notificationsSubtitle">Alerts and account updates from the demo environment</p>
+                            </div>
+                        </div>
+                        <div class="notification-list">
+                            <article class="notification-item">
+                                <strong data-i18n="notificationRiskTitle">Moderate risk detected</strong>
+                                <p data-i18n="notificationRiskText">Temperatures increased near Navaluenga N-3.</p>
+                                <small data-i18n="notificationRiskTime">2 minutes ago</small>
+                            </article>
+                            <article class="notification-item">
+                                <strong data-i18n="notificationSensorTitle">Sensor NS-14 reconnected</strong>
+                                <p data-i18n="notificationSensorText">LoRa connection restored.</p>
+                                <small data-i18n="notificationSensorTime">18 minutes ago</small>
+                            </article>
+                            <article class="notification-item">
+                                <strong data-i18n="notificationReportTitle">Daily report ready</strong>
+                                <p data-i18n="notificationReportText">The last 24 hours of sensor activity are available.</p>
+                                <small data-i18n="notificationReportTime">1 hour ago</small>
+                            </article>
                         </div>
                     </section>
 
                     <section id="profileSection" class="app-section">
-                        <div class="page-heading"><div><h1>Your profile</h1><p>Personal details and monitoring preferences</p></div></div>
+                        <div class="page-heading">
+                            <div>
+                                <h1 data-i18n="profileTitle">Your profile</h1>
+                                <p data-i18n="profileSubtitle">Personal details and monitoring preferences</p>
+                            </div>
+                        </div>
                         <div class="profile-grid">
-                            <div class="panel" style="text-align:center"><div class="profile-avatar" id="profileAvatar">FG</div><strong id="profileNameText">Forest Guard</strong><p id="profileEmailText" style="color:var(--text-muted)">forest.guard@example.com</p></div>
+                            <div class="panel profile-card">
+                                <div class="profile-avatar" id="profileAvatar">FG</div>
+                                <strong id="profileNameText">Demo User</strong>
+                                <p id="profileEmailText">demo.user@example.com</p>
+                            </div>
                             <div class="panel">
                                 <form id="profileForm" class="form">
-                                    <div class="field"><label>Display name</label><input id="profileName" value="Forest Guard"></div>
-                                    <div class="field"><label>Email</label><input id="profileEmail" type="email" value="forest.guard@example.com"></div>
-                                    <div class="field"><label>Primary region</label><select id="profileRegion"><option>Navaluenga, Ávila</option><option>Sierra de Gredos</option><option>Custom area</option></select></div>
-                                    <div class="toggle-row"><span>Push notifications</span><input id="pushPref" type="checkbox" checked></div>
-                                    <div class="toggle-row"><span>Daily risk summary</span><input id="summaryPref" type="checkbox" checked></div>
-                                    <button class="btn" type="submit">Save preferences</button>
+                                    <div class="field">
+                                        <label for="profileName" data-i18n="displayNameLabel">Display name</label>
+                                        <input id="profileName" type="text" autocomplete="name" value="Demo User">
+                                    </div>
+                                    <div class="field">
+                                        <label for="profileEmail" data-i18n="emailLabel">Email</label>
+                                        <input id="profileEmail" type="email" autocomplete="email" value="demo.user@example.com">
+                                    </div>
+                                    <div class="field">
+                                        <label for="profileRegion" data-i18n="primaryRegionLabel">Primary region</label>
+                                        <select id="profileRegion">
+                                            <option data-i18n="regionNavaluenga">Navaluenga, Ávila</option>
+                                            <option data-i18n="regionGredos">Sierra de Gredos</option>
+                                            <option data-i18n="regionCustom">Custom area</option>
+                                        </select>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <label for="pushPref" data-i18n="pushNotifications">Push notifications</label>
+                                        <input id="pushPref" type="checkbox" checked>
+                                    </div>
+                                    <div class="toggle-row">
+                                        <label for="summaryPref" data-i18n="dailySummary">Daily risk summary</label>
+                                        <input id="summaryPref" type="checkbox" checked>
+                                    </div>
+                                    <button class="btn" type="submit" data-i18n="savePreferences">Save preferences</button>
                                 </form>
                             </div>
                         </div>
@@ -630,92 +1779,531 @@
         </section>
     </main>
 
-    <footer><p>© 2026 FireShield Project • Forest Fire Early Detection & IoT Shield</p></footer>
-    <div class="toast" id="toast">Preferences saved</div>
+    <footer>
+        <p>© <span id="year">2026</span> FireShield Project · <span data-i18n="footerTagline">Forest Fire Early Detection & IoT Shield</span></p>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="preferencesSaved">Preferences saved</div>
 
     <script>
-        function showView(id) {
-            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        const translations = {
+            en: {
+                pageTitle: "FireShield — Wildfire Risk Monitoring & Early Alerts",
+                metaDescription: "FireShield connects forest sensors, wildfire risk insights, and early alerts in one monitoring ecosystem.",
+                skipToContent: "Skip to content",
+                navEcosystem: "Ecosystem",
+                navTechnology: "Technology",
+                primaryNavAria: "Primary navigation",
+                dashboardNavAria: "Dashboard navigation",
+                login: "Log in",
+                register: "Register",
+                logout: "Log out",
+                switchLanguage: "Select language",
+                homeAria: "FireShield home",
+                logoAlt: "FireShield logo",
+                heroBadgeOne: "IoT Forest Protection",
+                heroBadgeTwo: "Early-warning platform",
+                heroTitle: "Defending nature through early detection",
+                heroText: "Monitor connected sensors, understand local risk, and receive timely alerts before forest fires spread.",
+                openApp: "Open FireShield",
+                viewDemo: "View demo dashboard",
+                heroStatSensors: "Connected sensors",
+                heroStatCoverage: "Monitored area",
+                heroStatAlerts: "Alert channels",
+                logoCaption: "FireShield emblem",
+                technologyEyebrow: "Built for rapid response",
+                technologyTitle: "Technology that reaches the field",
+                technologyText: "A connected ecosystem that turns remote sensor readings into clear, actionable decisions.",
+                featureConnectivityTitle: "LoRaWAN & Satellites",
+                featureConnectivityText: "Wide-area connectivity keeps remote forest sensor networks reachable.",
+                featureDetectionTitle: "Thermal & Smoke AI",
+                featureDetectionText: "Sensor trends are combined to detect early heat and smoke anomalies.",
+                featureAlertsTitle: "Actionable Alerts",
+                featureAlertsText: "Receive risk notifications and review events from one personal dashboard.",
+                previewEyebrow: "Platform preview",
+                previewTitle: "Sensor data at a glance",
+                demonstration: "Demonstration",
+                previewSensors: "Active sensors",
+                previewHealthy: "All reporting normally",
+                previewTemperature: "Temperature",
+                previewRange: "Within expected range",
+                previewRisk: "Regional risk",
+                previewSmoke: "Smoke level",
+                previewNormal: "No anomaly detected",
+                previewNote: "Illustrative values shown for this product preview.",
+                authEyebrow: "Personal monitoring",
+                authPromoTitle: "Welcome to FireShield",
+                authPromoText: "Sign in to personalize monitoring areas, alert thresholds, notification preferences, and response history.",
+                loginTab: "Log in",
+                registerTab: "Register",
+                emailLabel: "Email",
+                passwordLabel: "Password",
+                fullNameLabel: "Full name",
+                demoHint: "Demo login: demo.user@example.com / demo1234. Any non-empty password also works.",
+                orDivider: "or",
+                googleSignIn: "Continue with Google",
+                createAccount: "Create account",
+                navDashboard: "Dashboard",
+                navHistory: "History",
+                navNotifications: "Notifications",
+                navProfile: "Profile",
+                demoOverview: "Navaluenga Sector · Simulated live sensor overview",
+                viewNotifications: "View notifications",
+                statTemperature: "Ambient temperature",
+                statSmoke: "Smoke level",
+                statSignal: "Network",
+                statActiveSensors: "Active sensors",
+                chartTitle: "Temperature & smoke trend",
+                chartAria: "Simulated temperature and smoke trends over time",
+                riskTitle: "Regional fire risk",
+                riskAria: "Regional fire risk",
+                riskLow: "Low",
+                riskModerate: "Moderate",
+                riskHigh: "High",
+                regionsTitle: "Monitored regions",
+                regionsSubtitle: "Demo coverage including areas affected by forest fires in Spain",
+                regionActive: "Active",
+                regionWatch: "Watch",
+                regionNavaluengaDetail: "Ávila, Castilla y León",
+                regionZamoraDetail: "Castilla y León",
+                regionOurenseDetail: "Galicia",
+                regionGredosDetail: "Ávila and Cáceres",
+                regionCaceresDetail: "Extremadura",
+                regionGuadalajaraDetail: "Castilla-La Mancha",
+                sensorsLabel: "Sensors",
+                riskLabel: "Risk",
+                regionNote: "Regions, sensor counts, and risk levels are illustrative demo data, not a live incident feed.",
+                historyTitle: "Event history",
+                historySubtitle: "Recent detections and system activity",
+                colDateTime: "Date & time",
+                colLocation: "Location",
+                colEvent: "Event",
+                colLevel: "Level",
+                colStatus: "Status",
+                historyToday: "Today, 10:42",
+                historyYesterday: "Yesterday, 18:15",
+                historyDecember: "Dec 17, 09:03",
+                northRidge: "North ridge",
+                historyTempEvent: "Temperature increase",
+                historySmokeEvent: "Smoke threshold crossing",
+                historyBatteryEvent: "Battery maintenance",
+                levelLow: "Low",
+                levelMedium: "Medium",
+                levelHigh: "High",
+                statusMonitoring: "Monitoring",
+                statusResolved: "Resolved",
+                statusCompleted: "Completed",
+                notificationsTitle: "Notifications",
+                notificationsSubtitle: "Alerts and account updates from the demo environment",
+                notificationRiskTitle: "Moderate risk detected",
+                notificationRiskText: "Temperatures increased near Navaluenga N-3.",
+                notificationRiskTime: "2 minutes ago",
+                notificationSensorTitle: "Sensor NS-14 reconnected",
+                notificationSensorText: "LoRa connection restored.",
+                notificationSensorTime: "18 minutes ago",
+                notificationReportTitle: "Daily report ready",
+                notificationReportText: "The last 24 hours of sensor activity are available.",
+                notificationReportTime: "1 hour ago",
+                profileTitle: "Your profile",
+                profileSubtitle: "Personal details and monitoring preferences",
+                displayNameLabel: "Display name",
+                primaryRegionLabel: "Primary region",
+                regionNavaluenga: "Navaluenga, Ávila",
+                regionGredos: "Sierra de Gredos",
+                regionCustom: "Custom area",
+                pushNotifications: "Push notifications",
+                dailySummary: "Daily risk summary",
+                savePreferences: "Save preferences",
+                footerTagline: "Forest Fire Early Detection & IoT Shield",
+                preferencesSaved: "Preferences saved",
+                greetingMorning: "Good morning",
+                greetingAfternoon: "Good afternoon",
+                greetingEvening: "Good evening",
+                defaultName: "Demo User",
+                loginSuccess: "Signed in to the demo",
+                accountCreated: "Demo account created"
+            },
+            es: {
+                pageTitle: "FireShield — Monitoreo de incendios y alertas tempranas",
+                metaDescription: "FireShield conecta sensores forestales, análisis de riesgo de incendios y alertas tempranas en un único ecosistema de monitoreo.",
+                skipToContent: "Ir al contenido",
+                navEcosystem: "Ecosistema",
+                navTechnology: "Tecnología",
+                primaryNavAria: "Navegación principal",
+                dashboardNavAria: "Navegación del panel",
+                login: "Iniciar sesión",
+                register: "Registrarse",
+                logout: "Cerrar sesión",
+                switchLanguage: "Seleccionar idioma",
+                homeAria: "Inicio de FireShield",
+                logoAlt: "Logo de FireShield",
+                heroBadgeOne: "Protección forestal IoT",
+                heroBadgeTwo: "Plataforma de alerta temprana",
+                heroTitle: "Defendemos la naturaleza con detección temprana",
+                heroText: "Monitorea sensores conectados, comprende el riesgo local y recibe alertas oportunas antes de que los incendios forestales se propaguen.",
+                openApp: "Abrir FireShield",
+                viewDemo: "Ver panel de demostración",
+                heroStatSensors: "Sensores conectados",
+                heroStatCoverage: "Área monitoreada",
+                heroStatAlerts: "Canales de alerta",
+                logoCaption: "Emblema de FireShield",
+                technologyEyebrow: "Diseñado para una respuesta rápida",
+                technologyTitle: "Tecnología que llega al terreno",
+                technologyText: "Un ecosistema conectado que transforma las lecturas de sensores remotos en decisiones claras y accionables.",
+                featureConnectivityTitle: "LoRaWAN y satélites",
+                featureConnectivityText: "La conectividad de largo alcance mantiene accesibles las redes de sensores forestales remotos.",
+                featureDetectionTitle: "IA térmica y de humo",
+                featureDetectionText: "Las tendencias de los sensores se combinan para detectar anomalías tempranas de calor y humo.",
+                featureAlertsTitle: "Alertas accionables",
+                featureAlertsText: "Recibe notificaciones de riesgo y revisa eventos desde un panel personal único.",
+                previewEyebrow: "Vista de la plataforma",
+                previewTitle: "Datos de sensores de un vistazo",
+                demonstration: "Demostración",
+                previewSensors: "Sensores activos",
+                previewHealthy: "Todos informan normalmente",
+                previewTemperature: "Temperatura",
+                previewRange: "Dentro del rango esperado",
+                previewRisk: "Riesgo regional",
+                previewSmoke: "Nivel de humo",
+                previewNormal: "No se detectaron anomalías",
+                previewNote: "Valores ilustrativos mostrados para esta vista previa del producto.",
+                authEyebrow: "Monitoreo personal",
+                authPromoTitle: "Bienvenido a FireShield",
+                authPromoText: "Inicia sesión para personalizar áreas de monitoreo, umbrales de alerta, preferencias de notificación e historial de respuesta.",
+                loginTab: "Iniciar sesión",
+                registerTab: "Registrarse",
+                emailLabel: "Correo electrónico",
+                passwordLabel: "Contraseña",
+                fullNameLabel: "Nombre completo",
+                demoHint: "Acceso de demostración: demo.user@example.com / demo1234. También funciona cualquier contraseña no vacía.",
+                orDivider: "o",
+                googleSignIn: "Continuar con Google",
+                createAccount: "Crear cuenta",
+                navDashboard: "Panel",
+                navHistory: "Historial",
+                navNotifications: "Notificaciones",
+                navProfile: "Perfil",
+                demoOverview: "Sector de Navaluenga · Vista simulada de sensores en vivo",
+                viewNotifications: "Ver notificaciones",
+                statTemperature: "Temperatura ambiente",
+                statSmoke: "Nivel de humo",
+                statSignal: "Red",
+                statActiveSensors: "Sensores activos",
+                chartTitle: "Tendencia de temperatura y humo",
+                chartAria: "Tendencias simuladas de temperatura y humo a lo largo del tiempo",
+                riskTitle: "Riesgo regional de incendio",
+                riskAria: "Riesgo regional de incendio",
+                riskLow: "Bajo",
+                riskModerate: "Moderado",
+                riskHigh: "Alto",
+                regionsTitle: "Regiones monitoreadas",
+                regionsSubtitle: "Cobertura de demostración que incluye zonas afectadas por incendios forestales en España",
+                regionActive: "Activo",
+                regionWatch: "Vigilancia",
+                regionNavaluengaDetail: "Ávila, Castilla y León",
+                regionZamoraDetail: "Castilla y León",
+                regionOurenseDetail: "Galicia",
+                regionGredosDetail: "Ávila y Cáceres",
+                regionCaceresDetail: "Extremadura",
+                regionGuadalajaraDetail: "Castilla-La Mancha",
+                sensorsLabel: "Sensores",
+                riskLabel: "Riesgo",
+                regionNote: "Las regiones, recuentos de sensores y niveles de riesgo son datos ilustrativos de demostración, no un feed de incidentes en vivo.",
+                historyTitle: "Historial de eventos",
+                historySubtitle: "Detecciones y actividad reciente del sistema",
+                colDateTime: "Fecha y hora",
+                colLocation: "Ubicación",
+                colEvent: "Evento",
+                colLevel: "Nivel",
+                colStatus: "Estado",
+                historyToday: "Hoy, 10:42",
+                historyYesterday: "Ayer, 18:15",
+                historyDecember: "17 dic, 09:03",
+                northRidge: "Ladera norte",
+                historyTempEvent: "Aumento de temperatura",
+                historySmokeEvent: "Superación del umbral de humo",
+                historyBatteryEvent: "Mantenimiento de batería",
+                levelLow: "Bajo",
+                levelMedium: "Medio",
+                levelHigh: "Alto",
+                statusMonitoring: "En monitoreo",
+                statusResolved: "Resuelto",
+                statusCompleted: "Completado",
+                notificationsTitle: "Notificaciones",
+                notificationsSubtitle: "Alertas y actualizaciones del entorno de demostración",
+                notificationRiskTitle: "Riesgo moderado detectado",
+                notificationRiskText: "La temperatura aumentó cerca de Navaluenga N-3.",
+                notificationRiskTime: "hace 2 minutos",
+                notificationSensorTitle: "Sensor NS-14 reconectado",
+                notificationSensorText: "Conexión LoRa restaurada.",
+                notificationSensorTime: "hace 18 minutos",
+                notificationReportTitle: "Informe diario disponible",
+                notificationReportText: "Las últimas 24 horas de actividad de sensores están disponibles.",
+                notificationReportTime: "hace 1 hora",
+                profileTitle: "Tu perfil",
+                profileSubtitle: "Datos personales y preferencias de monitoreo",
+                displayNameLabel: "Nombre visible",
+                primaryRegionLabel: "Región principal",
+                regionNavaluenga: "Navaluenga, Ávila",
+                regionGredos: "Sierra de Gredos",
+                regionCustom: "Área personalizada",
+                pushNotifications: "Notificaciones push",
+                dailySummary: "Resumen diario de riesgo",
+                savePreferences: "Guardar preferencias",
+                footerTagline: "Detección temprana de incendios forestales y escudo IoT",
+                preferencesSaved: "Preferencias guardadas",
+                greetingMorning: "Buenos días",
+                greetingAfternoon: "Buenas tardes",
+                greetingEvening: "Buenas noches",
+                defaultName: "Demo User",
+                loginSuccess: "Sesión iniciada en la demostración",
+                accountCreated: "Cuenta de demostración creada"
+            }
+        };
+
+        let currentLanguage = "en";
+        let currentProfile = { name: "Demo User", email: "demo.user@example.com" };
+        let toastTimer;
+
+        function t(key) {
+            return translations[currentLanguage][key] ?? key;
+        }
+
+        function prefersReducedMotion() {
+            return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        function applyLanguage(language) {
+            currentLanguage = language;
+            document.documentElement.lang = language;
+            document.title = t("pageTitle");
+            document.querySelector('meta[name="description"]').setAttribute("content", t("metaDescription"));
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const value = t(element.dataset.i18n);
+                if (value !== undefined) {
+                    element.textContent = value;
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+                element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+            });
+
+            document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+                element.setAttribute("alt", t(element.dataset.i18nAlt));
+            });
+
+            document.querySelectorAll("[data-language]").forEach(button => {
+                const active = button.dataset.language === language;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            document.getElementById("toast").textContent = t("preferencesSaved");
+            updateGreeting();
+            updateRiskLabel(Number(document.getElementById("riskValue").textContent.replace("%", "")));
+
+            try {
+                localStorage.setItem("fireshield-language", language);
+            } catch (error) {
+                console.warn("Language preference could not be saved.");
+            }
+        }
+
+        function showView(id, shouldScroll = true) {
+            document.querySelectorAll(".view").forEach(view => {
+                view.classList.toggle("active", view.id === id);
+            });
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+            }
         }
 
         function showAuth(tab) {
-            showView('authView');
-            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
-            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
-            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
-            document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+            showView("authView");
+            document.getElementById("loginForm").hidden = tab !== "login";
+            document.getElementById("registerForm").hidden = tab !== "register";
+            document.querySelectorAll("[data-auth-tab]").forEach(button => {
+                const active = button.dataset.authTab === tab;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-selected", String(active));
+            });
         }
 
-        function enterDemo(name = 'Forest Guard', email = 'forest.guard@example.com') {
-            showView('appView');
-            document.getElementById('loginHeaderBtn').style.display = 'none';
-            document.getElementById('registerHeaderBtn').style.display = 'none';
-            document.getElementById('logoutBtn').style.display = 'inline-block';
-            updateProfile(name, email);
+        function updateGreeting() {
+            if (!currentProfile) return;
             const hour = new Date().getHours();
-            document.getElementById('dashboardGreeting').textContent = hour < 12 ? `Good morning, ${name}` : hour < 18 ? `Good afternoon, ${name}` : `Good evening, ${name}`;
+            const greeting = hour < 12 ? t("greetingMorning") : hour < 18 ? t("greetingAfternoon") : t("greetingEvening");
+            document.getElementById("dashboardGreeting").textContent = `${greeting}, ${currentProfile.name}`;
         }
 
         function updateProfile(name, email) {
-            document.getElementById('profileName').value = name;
-            document.getElementById('profileEmail').value = email;
-            document.getElementById('profileNameText').textContent = name;
-            document.getElementById('profileEmailText').textContent = email;
-            document.getElementById('profileAvatar').textContent = name.split(/\s+/).map(part => part[0]).join('').substring(0,2).toUpperCase();
+            currentProfile = {
+                name: name.trim() || t("defaultName"),
+                email: email.trim() || "demo.user@example.com"
+            };
+            document.getElementById("profileName").value = currentProfile.name;
+            document.getElementById("profileEmail").value = currentProfile.email;
+            document.getElementById("profileNameText").textContent = currentProfile.name;
+            document.getElementById("profileEmailText").textContent = currentProfile.email;
+            document.getElementById("profileAvatar").textContent = currentProfile.name
+                .split(/\s+/)
+                .map(part => part[0])
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+            updateGreeting();
         }
 
-        function googleSignIn() {
-            enterDemo('Google User', 'google.user@example.com');
+        function enterDemo(name = t("defaultName"), email = "demo.user@example.com") {
+            showView("appView");
+            document.getElementById("loginHeaderBtn").hidden = true;
+            document.getElementById("registerHeaderBtn").hidden = true;
+            document.getElementById("logoutBtn").hidden = false;
+            updateProfile(name, email);
+            showAppSection("dashboardSection");
         }
 
         function logout() {
-            showView('landingView');
-            document.getElementById('loginHeaderBtn').style.display = 'inline-block';
-            document.getElementById('registerHeaderBtn').style.display = 'inline-block';
-            document.getElementById('logoutBtn').style.display = 'none';
+            showView("landingView");
+            document.getElementById("loginHeaderBtn").hidden = false;
+            document.getElementById("registerHeaderBtn").hidden = false;
+            document.getElementById("logoutBtn").hidden = true;
         }
 
-        function showAppSection(id, button) {
-            document.querySelectorAll('.app-section').forEach(section => section.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.querySelectorAll('.app-nav button').forEach(nav => nav.classList.remove('active'));
-            if (button) button.classList.add('active');
+        function showAppSection(id) {
+            document.querySelectorAll(".app-section").forEach(section => {
+                section.classList.toggle("active", section.id === id);
+            });
+            document.querySelectorAll(".app-nav button").forEach(button => {
+                const active = button.dataset.appSection === id;
+                button.classList.toggle("active", active);
+                if (active) {
+                    button.setAttribute("aria-current", "page");
+                } else {
+                    button.removeAttribute("aria-current");
+                }
+            });
         }
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2600);
+        function updateRiskLabel(risk) {
+            const levelKey = risk < 25 ? "riskLow" : risk < 50 ? "riskModerate" : "riskHigh";
+            const levelClass = risk < 25 ? "low" : risk < 50 ? "medium" : "high";
+            const level = document.getElementById("riskLevel");
+            level.textContent = t(levelKey);
+            level.className = `risk-level ${levelClass}`;
+            document.getElementById("riskRing").setAttribute("aria-label", `${t("riskAria")}: ${risk}%`);
         }
 
-        document.getElementById('loginForm').addEventListener('submit', event => {
-            event.preventDefault();
-            enterDemo('Forest Guard', document.getElementById('loginEmail').value);
+        function showToast(key) {
+            const toast = document.getElementById("toast");
+            toast.textContent = t(key);
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        document.querySelectorAll("[data-landing-link]").forEach(link => {
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                const href = link.getAttribute("href");
+                if (!document.getElementById("landingView").classList.contains("active")) {
+                    showView("landingView", false);
+                }
+                document.querySelectorAll("[data-nav-link]").forEach(navLink => {
+                    if (navLink === link) {
+                        navLink.setAttribute("aria-current", "location");
+                    } else {
+                        navLink.removeAttribute("aria-current");
+                    }
+                });
+                window.history.replaceState(null, "", href);
+                requestAnimationFrame(() => {
+                    document.querySelector(href)?.scrollIntoView({
+                        behavior: prefersReducedMotion() ? "auto" : "smooth",
+                        block: "start"
+                    });
+                });
+            });
         });
 
-        document.getElementById('registerForm').addEventListener('submit', event => {
-            event.preventDefault();
-            enterDemo(document.getElementById('registerName').value || 'New User', document.getElementById('registerEmail').value);
+        document.querySelectorAll("[data-auth-tab]").forEach(button => {
+            button.addEventListener("click", () => showAuth(button.dataset.authTab));
         });
 
-        document.getElementById('profileForm').addEventListener('submit', event => {
+        document.querySelectorAll("[data-app-section]").forEach(button => {
+            button.addEventListener("click", () => showAppSection(button.dataset.appSection));
+        });
+
+        document.querySelectorAll("[data-action]").forEach(button => {
+            button.addEventListener("click", () => {
+                switch (button.dataset.action) {
+                    case "open-login":
+                        showAuth("login");
+                        break;
+                    case "open-register":
+                        showAuth("register");
+                        break;
+                    case "demo":
+                        enterDemo();
+                        showToast("loginSuccess");
+                        break;
+                    case "google-sign-in":
+                        enterDemo(t("defaultName"), "demo.user@example.com");
+                        showToast("loginSuccess");
+                        break;
+                    case "logout":
+                        logout();
+                        break;
+                }
+            });
+        });
+
+        document.querySelectorAll("[data-language]").forEach(button => {
+            button.addEventListener("click", () => applyLanguage(button.dataset.language));
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", event => {
             event.preventDefault();
-            updateProfile(document.getElementById('profileName').value, document.getElementById('profileEmail').value);
-            showToast('Preferences saved');
+            enterDemo(currentProfile.name || t("defaultName"), document.getElementById("loginEmail").value);
+            showToast("loginSuccess");
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", event => {
+            event.preventDefault();
+            enterDemo(document.getElementById("registerName").value, document.getElementById("registerEmail").value);
+            showToast("accountCreated");
+        });
+
+        document.getElementById("profileForm").addEventListener("submit", event => {
+            event.preventDefault();
+            updateProfile(document.getElementById("profileName").value, document.getElementById("profileEmail").value);
+            showToast("preferencesSaved");
         });
 
         setInterval(() => {
-            if (!document.getElementById('appView').classList.contains('active')) return;
-            const temp = (23 + Math.random() * 4).toFixed(1);
+            if (!document.getElementById("appView").classList.contains("active")) return;
+            const temperature = 23 + Math.random() * 4;
             const smoke = Math.floor(10 + Math.random() * 12);
             const rssi = -Math.floor(82 + Math.random() * 10);
-            document.getElementById('appTemp').textContent = `${temp}°C`;
-            document.getElementById('appSmoke').textContent = `${smoke} ppm`;
-            document.getElementById('appSignal').textContent = `${rssi} dBm`;
+            const risk = Math.round(28 + (temperature - 23) * 7 + (smoke - 10) * 1.5);
+
+            document.getElementById("appTemp").textContent = `${temperature.toFixed(1)}°C`;
+            document.getElementById("appSmoke").textContent = `${smoke} ppm`;
+            document.getElementById("appSignal").textContent = `${rssi} dBm`;
+            document.getElementById("riskValue").textContent = `${risk}%`;
+            document.getElementById("riskRing").style.setProperty("--risk", `${risk}%`);
+            updateRiskLabel(risk);
         }, 3000);
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        let savedLanguage = "en";
+        try {
+            savedLanguage = localStorage.getItem("fireshield-language") || "en";
+        } catch (error) {
+            console.warn("Language preference could not be loaded.");
+        }
+        applyLanguage(savedLanguage === "es" ? "es" : "en");
     </script>
 </body>
 </html>
